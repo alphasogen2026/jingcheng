@@ -474,6 +474,166 @@ a{color:inherit;text-decoration:none}button{font-family:inherit;cursor:pointer}
   .dot::after{animation:none}
   #services::before{transform:none!important}
 }
+
+/* ==========================================================================
+   REFINEMENT v3 — 低对比 · 深色玻璃质感 · 香槟金边缘光（rim light）
+   只覆盖视觉层；HTML 结构、正文内容与全部 JS 交互保持不变
+   ========================================================================== */
+:root{
+  --glass:rgba(158,194,240,.055);
+  --glass-strong:rgba(158,194,240,.085);
+  --glass-line:rgba(148,186,255,.14);
+  --glass-line-hi:rgba(148,186,255,.26);
+  --glass-shadow:0 18px 46px rgba(3,14,28,.26),inset 0 1px 0 rgba(255,255,255,.055);
+}
+/* 卡片：实心白 → 深色玻璃，显著降低与背景的明度对比与视觉占地 */
+.card,.price-card,.case-card,.skeleton-item{
+  background:linear-gradient(155deg,var(--glass-strong),var(--glass));
+  border:1px solid var(--glass-line);
+  border-radius:var(--r-lg);
+  box-shadow:var(--glass-shadow);
+  backdrop-filter:blur(18px) saturate(130%);
+  -webkit-backdrop-filter:blur(18px) saturate(130%);
+}
+.card{padding:clamp(24px,2.4vw,30px)}
+.price-card{padding:clamp(24px,2.5vw,30px)}
+.case-body{padding:clamp(20px,2.2vw,26px)}
+.card:hover,.price-card:hover,.case-card:hover{
+  background:linear-gradient(155deg,rgba(158,194,240,.11),rgba(158,194,240,.06));
+  border-color:var(--glass-line-hi);
+}
+/* 卡片内文字同步转浅色，保证玻璃底上的对比度与可读性 */
+.card h3,.case-body h3,.plan-name,.price{color:var(--dk-strong)}
+.card p,.case-body p,.plan-desc,.features li,.metric span,.price small,.price .unit{color:var(--dk-body)}
+.tag{color:var(--dk-body);background:rgba(148,186,255,.08);border-color:var(--glass-line)}
+.card-icon{background:rgba(47,107,255,.18);color:#a9c8ff;box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+.metrics,.price-divider{border-color:var(--glass-line)}
+.metric b{color:var(--blue-400)}
+.features svg{color:var(--gold-400)}
+.price-divider{opacity:.7}
+/* Hero 浮动标签玻璃化，去掉突兀白块 */
+.float-tag{background:rgba(14,40,70,.86);color:var(--dk-strong);border:1px solid var(--glass-line-hi);box-shadow:0 14px 34px rgba(0,0,0,.34);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+/* 骨架屏同步深色玻璃，避免加载时闪白 */
+.skeleton-item{background:linear-gradient(155deg,var(--glass-strong),var(--glass));border-color:var(--glass-line)}
+.sk,.sk-icon,.sk-visual,.sk-metrics i,.sk-price-block,.sk-feat,.sk-btn,.sk-tags i{background:rgba(148,186,255,.10)}
+.sk-icon{background:rgba(47,107,255,.18)}
+.sk-line{background:rgba(148,186,255,.16)}
+.sk-metrics{border-color:var(--glass-line)}
+/* 中间报价卡：香槟金边缘光（rim light）+ 呼吸动画 */
+.price-card.popular{
+  border:1px solid rgba(220,187,88,.5);
+  background:linear-gradient(155deg,rgba(220,187,88,.10),rgba(158,194,240,.045) 62%);
+  box-shadow:
+    0 0 0 1px rgba(220,187,88,.10),
+    0 0 26px rgba(220,187,88,.18),
+    0 0 72px rgba(220,187,88,.10),
+    inset 0 1px 0 rgba(255,235,175,.30),
+    inset 0 0 34px rgba(220,187,88,.055);
+}
+.price-card.popular::after{
+  content:"";position:absolute;inset:-1px;border-radius:inherit;pointer-events:none;
+  padding:1.4px;
+  background:linear-gradient(140deg,rgba(236,212,146,.95),rgba(220,187,88,.12) 38%,rgba(236,212,146,.68) 72%,rgba(220,187,88,.10));
+  -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+  -webkit-mask-composite:xor;
+  mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+  mask-composite:exclude;
+  animation:rimBreathe 4.5s ease-in-out infinite;
+}
+@keyframes rimBreathe{0%,100%{opacity:.62}50%{opacity:1}}
+.price-card.popular .btn-primary{background:linear-gradient(135deg,#c9a63c,#a6841f);box-shadow:0 10px 26px rgba(220,187,88,.24)}
+@media(prefers-reduced-motion:reduce){.price-card.popular::after{animation:none;opacity:.85}}
+
+/* REFINEMENT v3.1 — 二维码卡片柔化（去纯白刺眼感，保留扫码对比） */
+.qr-box{
+  background:linear-gradient(155deg,rgba(233,239,249,.97),rgba(214,224,240,.94));
+  border:1px solid rgba(255,255,255,.55);
+  box-shadow:0 18px 46px rgba(3,10,26,.42),inset 0 1px 0 rgba(255,255,255,.75);
+  padding:20px;
+}
+.qr-box .qr{
+  background:#fff;
+  border:1px solid rgba(15,32,64,.08);
+  box-shadow:0 6px 18px rgba(3,10,26,.12);
+}
+.qr-box p{color:#33415c;font-size:13px;letter-spacing:.01em}
+
+/* REFINEMENT v3.2 — 重点案例卡（跨整行居中 + CSS Macbook 工作台样机） */
+.case-feature{grid-column:1/-1;max-width:820px;margin:8px auto 0;width:100%}
+.case-feature.case-card{padding:0;overflow:hidden}
+.feature-stage{
+  position:relative;padding:38px 34px 30px;
+  background:radial-gradient(1000px 380px at 50% -20%,rgba(47,107,255,.20),transparent 70%),
+             linear-gradient(180deg,rgba(20,37,61,.92),rgba(11,22,40,.92));
+  border-bottom:1px solid var(--glass-line,rgba(148,186,255,.14));
+}
+.feature-stage::before{
+  content:"";position:absolute;inset:0;
+  background-image:radial-gradient(rgba(160,195,255,.16) 1px,transparent 1px);
+  background-size:20px 20px;
+  -webkit-mask-image:linear-gradient(180deg,black,transparent 85%);
+  mask-image:linear-gradient(180deg,black,transparent 85%);
+  pointer-events:none;
+}
+/* Macbook 样机 */
+.macbook{position:relative;width:100%;max-width:640px;margin:0 auto;z-index:1}
+.macbook-lid{
+  background:linear-gradient(160deg,#2b3949,#182430);
+  border:1px solid rgba(255,255,255,.14);
+  border-radius:14px 14px 6px 6px;padding:10px 10px 0;
+  box-shadow:0 26px 60px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.16);
+}
+.macbook-bar{display:flex;align-items:center;gap:7px;padding:2px 4px 9px}
+.macbook-bar i{width:9px;height:9px;border-radius:50%;display:block}
+.macbook-bar i:nth-child(1){background:#ff5f57}
+.macbook-bar i:nth-child(2){background:#febc2e}
+.macbook-bar i:nth-child(3){background:#28c840}
+.macbook-bar span{margin-left:auto;font-size:10px;letter-spacing:.02em;color:#8aa0bb;font-family:var(--font-mono)}
+.macbook-screen{
+  background:#f5f8fd;border-radius:5px 5px 0 0;overflow:hidden;
+  display:grid;grid-template-columns:118px 1fr;min-height:250px;
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.25);
+}
+.mk-side{background:#0f2138;padding:13px 10px;display:flex;flex-direction:column;gap:5px}
+.mk-brand{display:flex;align-items:center;gap:7px;margin-bottom:9px}
+.mk-brand b{color:#fff;font-size:11px;letter-spacing:.04em;font-weight:800}
+.mk-brand .mk-dot{width:16px;height:16px;border-radius:5px;background:linear-gradient(135deg,#4d8dff,#2f6bff);box-shadow:0 2px 8px rgba(47,107,255,.55)}
+.mk-nav{font-size:9.5px;color:#9fb4d0;padding:5px 7px;border-radius:5px;white-space:nowrap}
+.mk-nav.on{background:rgba(77,141,255,.22);color:#dce9ff;font-weight:700}
+.mk-main{padding:13px 14px;background:linear-gradient(180deg,#fff,#eef3fa)}
+.mk-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:11px}
+.mk-top b{font-size:12px;color:#16243d;font-weight:800}
+.mk-top span{font-size:8.5px;color:#6b7d99;background:#e2eaf6;padding:3px 7px;border-radius:20px}
+.mk-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:11px}
+.mk-stat{background:#fff;border:1px solid #dfe7f2;border-radius:6px;padding:9px 8px}
+.mk-stat em{display:block;font-style:normal;font-size:8px;color:#8496b1;margin-bottom:5px}
+.mk-stat strong{font-family:var(--font-mono);font-size:15px;color:#2f6bff;letter-spacing:-.02em}
+.mk-row{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #e4ebf5;border-radius:6px;padding:7px 9px;margin-bottom:6px}
+.mk-tag{font-size:8px;color:#fff;background:#2f6bff;padding:2px 6px;border-radius:4px;font-weight:700}
+.mk-tag.g{background:#c9a63c}
+.mk-row .mk-line{flex:1;height:6px;border-radius:3px;background:linear-gradient(90deg,#cddcf0,#e8eff8)}
+.mk-row small{font-family:var(--font-mono);font-size:8px;color:#7b8da8}
+.macbook-base{
+  width:112%;margin:-1px auto 0;height:11px;
+  background:linear-gradient(180deg,#334255,#1a2634);
+  border-radius:0 0 12px 12px;
+  box-shadow:0 12px 22px rgba(0,0,0,.45),inset 0 -2px 0 rgba(255,255,255,.08);
+  position:relative;
+}
+.macbook-base::after{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);width:52px;height:5px;background:#121c28;border-radius:0 0 7px 7px}
+.case-feature .case-body{padding:22px 26px 24px}
+.case-feature .case-body h3{font-size:clamp(18px,2vw,22px);margin-bottom:10px}
+.case-feature .case-body p{font-size:14px;line-height:1.75;color:var(--dk-body)}
+.case-feature .metrics{margin-top:16px}
+@media(max-width:640px){
+  .feature-stage{padding:24px 16px 20px}
+  .macbook-bar span{display:none}
+  .macbook-screen{grid-template-columns:1fr;min-height:0}
+  .mk-side{display:none}
+  .mk-stats{gap:5px}
+  .mk-stat strong{font-size:13px}
+  .case-feature .case-body{padding:18px 18px 20px}
+}
 </style>
 </head>
 <body data-page-node-id="q2zgv8ISnK40UiswfMdQER">
@@ -497,7 +657,7 @@ a{color:inherit;text-decoration:none}button{font-family:inherit;cursor:pointer}
 <header data-page-node-id="k5vJzjZuHAmepR7JSp7Bin" class="navbar" id="navbar">
   <div data-page-node-id="EjttIGUK5aFYHKMcRfYWar" class="nav-inner">
     <a data-page-node-id="07eUTlITePcWCH0XayKtUY" href="#home" class="brand" aria-label="返回首页">
-      <span class="brand-mark" aria-hidden="true">IP</span>
+      <span data-page-node-id="O9HOcYY0zBIn6PmJKUBiYS" class="brand-mark" aria-hidden="true">IP</span>
       <span data-page-node-id="t4FdvFOgIxDEDfLfjkRZhQ">独立产品顾问<small data-page-node-id="hGCuNAoeg6WXdXVJa4PZ2Y">AI‑B端 · Agent前期产品服务</small></span>
     </a>
     <ul data-page-node-id="OP7k5DVDJjrpcEZMIbp7rp" class="nav-links" id="navLinks">
@@ -641,6 +801,48 @@ a{color:inherit;text-decoration:none}button{font-family:inherit;cursor:pointer}
           <div data-page-node-id="aAwV0J5BgpxTWV0bLG8Qam" class="metrics"><div data-page-node-id="reOABOZaI7GriFnYrBNko8" class="metric"><b data-page-node-id="e6geNFRpxbmlFFrgqs4oa1">PPT交付</b><span data-page-node-id="1iAvzSl01qpCGF2oPTJMiq">完整方案</span></div><div data-page-node-id="OAwdv6rtLXs5wlo5J6vIXp" class="metric"><b data-page-node-id="S5XCKSG08Rc2L1zrPbFBWK">可直接</b><span data-page-node-id="0GiVUxQaEZyH9n4M0lPbyJ">对外汇报</span></div></div>
         </div>
       </article>
+      <!-- 重点案例：GELOAN B2B获客Agent工作台（跨整行居中，CSS重绘Macbook样机） -->
+      <article class="case-card case-feature reveal">
+        <div class="feature-stage">
+          <div class="macbook">
+            <div class="macbook-lid">
+              <div class="macbook-bar"><i></i><i></i><i></i><span>GELOAN · 获客工作台</span></div>
+              <div class="macbook-screen">
+                <aside class="mk-side">
+                  <div class="mk-brand"><span class="mk-dot"></span><b>GELOAN</b></div>
+                  <div class="mk-nav on">▦ &nbsp;工作台</div>
+                  <div class="mk-nav">◎ &nbsp;线索池</div>
+                  <div class="mk-nav">◈ &nbsp;评分规则</div>
+                  <div class="mk-nav">▤ &nbsp;企微触达</div>
+                  <div class="mk-nav">◷ &nbsp;定时任务</div>
+                  <div class="mk-nav">⚙ &nbsp;系统设置</div>
+                </aside>
+                <div class="mk-main">
+                  <div class="mk-top"><b>今日获客概览</b><span>实时数据</span></div>
+                  <div class="mk-stats">
+                    <div class="mk-stat"><em>新增线索</em><strong>128</strong></div>
+                    <div class="mk-stat"><em>高意向</em><strong>36</strong></div>
+                    <div class="mk-stat"><em>已触达</em><strong>94</strong></div>
+                  </div>
+                  <div class="mk-row"><span class="mk-tag">高意向</span><div class="mk-line"></div><small>92 分</small></div>
+                  <div class="mk-row"><span class="mk-tag g">评分中</span><div class="mk-line"></div><small>78 分</small></div>
+                  <div class="mk-row"><span class="mk-tag">已触达</span><div class="mk-line"></div><small>65 分</small></div>
+                </div>
+              </div>
+            </div>
+            <div class="macbook-base"></div>
+          </div>
+        </div>
+        <div class="case-body">
+          <h3>GELOAN FUTURE · B2B获客Agent工作台</h3>
+          <p>完成全套需求梳理、打分规则、知识库、企微控制、定时任务，输出 8 页面可在线预览的 HTML 静态演示原型，用于对内评审与客户演示。原型仅做演示，无后端服务。</p>
+          <div class="metrics">
+            <div class="metric"><b>8</b><span>页面原型</span></div>
+            <div class="metric"><b>全套</b><span>业务规则梳理</span></div>
+            <div class="metric"><b>可演示</b><span>在线静态原型</span></div>
+          </div>
+        </div>
+      </article>
     </div>
   </div>
 </section>
@@ -665,7 +867,7 @@ a{color:inherit;text-decoration:none}button{font-family:inherit;cursor:pointer}
           <li data-page-node-id="m5NNePfAF5d04QNFv0lENo"><svg data-page-node-id="RrDcWFHSRbG7oYNMRRfNAC"><use data-page-node-id="q8zz8Xr1APTCRJBQkQAlrX" href="#i-check"></use></svg>识别合规、第三方接口风险点</li>
           <li data-page-node-id="cRinDBPxuIwsaRReXWCSAX"><svg data-page-node-id="nQeiPhHHILopO6sDUUEZe2"><use data-page-node-id="0GIyuD8ZkigufEYwqC4BhF" href="#i-check"></use></svg>2轮免费文字修改</li>
         </ul>
-        <a data-page-node-id="tST5GnNfbmSi2EviU1EbmQ" href="#contact" class="btn btn-ghost">咨询此方案</a>
+        <a data-page-node-id="tST5GnNfbmSi2EviU1EbmQ" href="#contact" class="btn btn-ghost" style="color:#FFFFFF">咨询此方案</a>
       </div>
       <div data-page-node-id="BcBNazXFKeVvh7dNrxJsB9" class="price-card popular reveal">
         <span data-page-node-id="I2KodPjLeGpcrlqLiXiYWl" class="popular-badge">最受欢迎</span>
@@ -694,7 +896,7 @@ a{color:inherit;text-decoration:none}button{font-family:inherit;cursor:pointer}
           <li data-page-node-id="tKGZR2sBenvbGJgTbiVDxO"><svg data-page-node-id="IEb7qlpH1EMzXWbo0E6hwv"><use data-page-node-id="PBpocJlj9UIywmhepBs0v5" href="#i-check"></use></svg>Agent角色、提示词、能力边界梳理</li>
           <li data-page-node-id="ZSLpI9tSyiKA4Nl6U6qzkn"><svg data-page-node-id="4eufqHedwYBugZ5elEOsZH"><use data-page-node-id="n58OchjCZbdUy729DCMtc8" href="#i-check"></use></svg>2轮免费修改</li>
         </ul>
-        <a data-page-node-id="Z4VwsjH9syvEBA3yJwhEzY" href="#contact" class="btn btn-ghost">咨询此方案</a>
+        <a data-page-node-id="Z4VwsjH9syvEBA3yJwhEzY" href="#contact" class="btn btn-ghost" style="color:#FFFFFF">咨询此方案</a>
       </div>
     </div>
     <p data-page-node-id="kdVBsWMkCqHzWQlLBFbhmW" class="pricing-note">合作规则：预付款启动；2轮免费修改；超出范围变更单独计费；静态Demo仅做产品演示，不等同于可上线业务系统。最终报价以需求沟通评估为准。</p>
@@ -756,32 +958,47 @@ a{color:inherit;text-decoration:none}button{font-family:inherit;cursor:pointer}
       </div>
       <div data-page-node-id="zdgncSDBXKmuSthYPGpS3N" class="qr-box">
         <div data-page-node-id="LICahUlJDHgjJD44S9sFj3" class="qr" id="qrCode">
-          <svg class="qr-fallback" viewBox="0 0 210 210" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="企业微信二维码占位" style="width:100%;height:100%;padding:8px">
-            <rect width="210" height="210" fill="#fff"/>
-            <g fill="#12243a">
-              <path d="M18 18h56v56H18zm10 10v36h36V28z"/>
-              <rect x="38" y="38" width="16" height="16"/>
-              <path d="M136 18h56v56h-56zm10 10v36h36V28z"/>
-              <rect x="156" y="38" width="16" height="16"/>
-              <path d="M18 136h56v56H18zm10 10v36h36v-36z"/>
-              <rect x="38" y="156" width="16" height="16"/>
-              <g opacity=".92">
-                <rect x="86" y="20" width="8" height="8"/><rect x="102" y="20" width="8" height="8"/><rect x="118" y="28" width="8" height="8"/>
-                <rect x="86" y="36" width="8" height="8"/><rect x="110" y="36" width="8" height="8"/><rect x="126" y="44" width="8" height="8"/>
-                <rect x="20" y="86" width="8" height="8"/><rect x="36" y="86" width="8" height="8"/><rect x="52" y="94" width="8" height="8"/>
-                <rect x="28" y="102" width="8" height="8"/><rect x="44" y="110" width="8" height="8"/>
-                <rect x="154" y="86" width="8" height="8"/><rect x="170" y="86" width="8" height="8"/><rect x="186" y="94" width="8" height="8"/>
-                <rect x="162" y="102" width="8" height="8"/><rect x="180" y="110" width="8" height="8"/>
-                <rect x="86" y="154" width="8" height="8"/><rect x="102" y="154" width="8" height="8"/><rect x="118" y="162" width="8" height="8"/>
-                <rect x="86" y="170" width="8" height="8"/><rect x="110" y="178" width="8" height="8"/><rect x="126" y="170" width="8" height="8"/>
-                <rect x="94" y="94" width="8" height="8"/><rect x="118" y="94" width="8" height="8"/><rect x="94" y="118" width="8" height="8"/>
+          <svg data-page-node-id="joEqYoHA8pkC5qqHP2dq38" class="qr-fallback" viewBox="0 0 210 210" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="企业微信二维码占位" style="width:100%;height:100%;padding:8px">
+            <rect data-page-node-id="jxdSka4ufgXM497PcaZzru" width="210" height="210" fill="#fff"></rect>
+            <g data-page-node-id="Z4uFshUEaZbfwhgJCsnLOy" fill="#12243a">
+              <path data-page-node-id="BFl5lE9I2VSejn8mrvHsKs" d="M18 18h56v56H18zm10 10v36h36V28z"></path>
+              <rect data-page-node-id="OFj4xbe8UoX24okMBQksZL" x="38" y="38" width="16" height="16"></rect>
+              <path data-page-node-id="qeO5mAy4LYLyjWZ0wnNmh5" d="M136 18h56v56h-56zm10 10v36h36V28z"></path>
+              <rect data-page-node-id="cXyAw0DyVVCohHWLWeGTo7" x="156" y="38" width="16" height="16"></rect>
+              <path data-page-node-id="EQtowTlmi4jJqofu4ljXQy" d="M18 136h56v56H18zm10 10v36h36v-36z"></path>
+              <rect data-page-node-id="Jj654P1VSOifN59CdILLH9" x="38" y="156" width="16" height="16"></rect>
+              <g data-page-node-id="V1yTFuhldBvcMrVyIxzpJf" opacity=".92">
+                <rect data-page-node-id="gnu10huOBhnsE0qmCAUHm3" x="86" y="20" width="8" height="8"></rect><rect data-page-node-id="ChBAccaUnaQAbKsnBHsCh3" x="102" y="20" width="8" height="8"></rect><rect data-page-node-id="ZHtmBYrqOfOJyrsHxE2QMe" x="118" y="28" width="8" height="8"></rect>
+                <rect data-page-node-id="qf2CC3YLjk87LJ3DhCPC8R" x="86" y="36" width="8" height="8"></rect><rect data-page-node-id="3JkEEG4VwXwpR4eflqESMP" x="110" y="36" width="8" height="8"></rect><rect data-page-node-id="xIqIApk2KOVlDUEDuJiI9K" x="126" y="44" width="8" height="8"></rect>
+                <rect data-page-node-id="l33jePNYTlKKLmUJ4nt9bl" x="20" y="86" width="8" height="8"></rect><rect data-page-node-id="7H7juvvLNWISNRXI5dGZtg" x="36" y="86" width="8" height="8"></rect><rect data-page-node-id="XHvDvoS9xYGpuFYaTa7XJS" x="52" y="94" width="8" height="8"></rect>
+                <rect data-page-node-id="ERmqv5THHP0ISgl39G7msW" x="28" y="102" width="8" height="8"></rect><rect data-page-node-id="n6o9bCS1pFIq56IBr1Ur38" x="44" y="110" width="8" height="8"></rect>
+                <rect data-page-node-id="qdWRadcjeO0SLK8xRqq7wO" x="154" y="86" width="8" height="8"></rect><rect data-page-node-id="eQ5yBoMbUtT3nCqpgx4VSZ" x="170" y="86" width="8" height="8"></rect><rect data-page-node-id="QW2UyjtrCq7VHQoLXyZjyl" x="186" y="94" width="8" height="8"></rect>
+                <rect data-page-node-id="8bbxPtg2P9XMUn8UO5VxhL" x="162" y="102" width="8" height="8"></rect><rect data-page-node-id="QwThr8GLVvcvNoijf8JiyG" x="180" y="110" width="8" height="8"></rect>
+                <rect data-page-node-id="dwHWOh0HQwJiJmvgiJAhK6" x="86" y="154" width="8" height="8"></rect><rect data-page-node-id="8T7mYsJzoJ0wyakEe5vYY5" x="102" y="154" width="8" height="8"></rect><rect data-page-node-id="BP9GFIZle7lKNlFsrhTOlk" x="118" y="162" width="8" height="8"></rect>
+                <rect data-page-node-id="YQK6VXxp6zH51PG8rhj74o" x="86" y="170" width="8" height="8"></rect><rect data-page-node-id="6EKAjUBmfdYZ2Nuc24hI9N" x="110" y="178" width="8" height="8"></rect><rect data-page-node-id="g4XpcFTpOK1XiBJXmSpk3V" x="126" y="170" width="8" height="8"></rect>
+                <rect data-page-node-id="gqmSO21D2P9GFAr6P3ygfw" x="94" y="94" width="8" height="8"></rect><rect data-page-node-id="LJQcElEwlIsoKiMpZi2zOe" x="118" y="94" width="8" height="8"></rect><rect data-page-node-id="RXMfzHmCo6cuYYQYLz1Vx0" x="94" y="118" width="8" height="8"></rect>
               </g>
             </g>
-            <circle cx="105" cy="105" r="30" fill="#fff"/>
-            <circle cx="105" cy="105" r="25" fill="#2f6bff"/>
-            <text x="105" y="113" text-anchor="middle" font-size="26" fill="#fff" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-weight="700">微</text>
+            <circle data-page-node-id="FuIomP0Z5ViBnIGd6z52LD" cx="105" cy="105" r="30" fill="#fff"></circle>
+            <circle data-page-node-id="SjmWDmR3966FZzXAZxEQDS" cx="105" cy="105" r="25" fill="#2f6bff"></circle>
+            <text data-page-node-id="XQNUfStp5TVymQD92NzoQp" x="105" y="113" text-anchor="middle" font-size="26" fill="#fff" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-weight="700">微</text>
           </svg>
-          <img data-page-node-id="GA5HEB0kgmnfGCWVjc8EFD" src="assets/wechat-qr.jpg" alt="企业微信二维码" loading="lazy" onerror="this.style.display='none'">
+          <img data-page-node-id="GA5HEB0kgmnfGCWVjc8EFD" id="realQr" alt="微信二维码" loading="lazy" onerror="this.style.display='none'">
+          <script data-page-node-id="fJ3wBefBzvQbNOykA80nXs" src="qr-data.js"></script>
+          <!-- legacy inline qr data (unused)
+(function(){
+  var p=["/9j/4AAQSkZJRgABAQAAAQABAAD/4gHYSUNDX1BS",
+"TU0ZJTEUAAQEAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADb/2wBDAAYEBAUEBAYFBQUGBgYHCQ4JCQgICRINDQoOFRIWFhUSFBQXGiEcFxgfGRQUHScdHyIjJSUlFhwpLCgkKyEkJST/2wBDAQYGBgkICREJCREkGBQYJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCT/wAARCADSANIDASIAAhEBAxEB/8QAHAAAAgMBAQEBAAAAAAAAAAAABgcABQgEAwIB/8QAWhAAAQMDAwMBBAUEDQgEDAcAAQIDBAUGEQAHEhMhMRQIFSJBFiMyUWEXGCRxMzdWdYGElaW0xNLT4zRCU1dikZSzOFJVdCU1NkRGZ3aSk7Gy0UNHcoXBwuH/xAAYAQEAAwEAAAAAAAAAAAAAAAAAAQMEAv/EABwRAQEAAwEBAQEAAAAAAAAAAAABAgMREiEiUf/aAAwDAQACEQMRAD8A1HMmR6fFemS32o8ZhCnXnnVhCG0JGSpRPYAAEknxoa/Kzt7+7u1f5Wj/ANvU3Z/asvL94539HXrFmxmxv5affYFwe5vdXp//ADPr9XqdT/bTjHT/ABzn5Y0G0/ys7e/u8tT+Vo/9vU/Kzt7+7y1f5Wj/ANvSA/MYP+sEfyP/AI+p+Ywf9YI/kf8Ax9BoD8rO3n7vLV/laP8A29WlDu63roLwoNdpVX9Px63oZbb/AEuWePLgTjPE4z5wfu1lW7vY3+itq1mv/Tj1XuyE9M6Hurh1emgq48uscZxjODj7tW3sNd/psf8AuH9Y0GqtcdSrNNoyULqVQhwkuHCVSXkthR/DkRnXZpG+1R9BzRaD9N/pH6f1Lvp/cpZC+fEZ59XtjH3aBxO3DSGJT0R2pwm5LCC66yt9AW2gJ5FShnIAHfJ+Wuc3hbqWEyDXaUGFLLaXTMb4KUACQDnGQCDj7iPv0hrwO3A3kvr3gLuNc9wSBUOgY/pfT+gRyDWfj6nTxjl25Z+WlxKOyo2ypvNO4fur31M6PEw/UdfoRufLtx4cenjHfPLPy0Gx13DSG5T8VdUgpkRkFx5oyEBbSAMlSk5ykAd8n5HXvTqrAq7Jfp8yNMZCikuR3UuJCh5GUk9+4/36WF5bSWpTJ167i1CVXFuz6JLYnMx3GikMenCV9JJR2Xxb7clEZPftpe7dbzbabQbdx3KRCu+TS6jU5SUCWmMt9LqGmOeeKkp44WjHk55fhoNN6moO+oTgZ0E1NA1vbvUO5NxaxYUW"],var _unused2=[
+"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",
+"__QR_NEXT__"
+  ];
+  var e=document.getElementById('realQr');
+  if(e){e.src='data:image/jpeg;base64,'+p.join('');}
+})();
+          -->
         </div>
         <p data-page-node-id="w8LhFtGY2iN6XSzX7e5HGs">扫码添加企业微信，聊聊你的项目</p>
       </div>
